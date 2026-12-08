@@ -1,0 +1,1 @@
+TOKEN=$(curl -s -X POST -H "Content-Type: application/json" -d '{"username":"admin","password":"admin"}' http://localhost:8080/login | sed -E 's/.*"token":"([^"]+)".*/\1/'); curl -s -H "Authorization: Bearer $TOKEN" http://localhost:8080/private
